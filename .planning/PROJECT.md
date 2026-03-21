@@ -14,17 +14,16 @@ The agent must accurately, naturally, and instantly convey Sushanth's technical 
 
 <!-- Shipped and confirmed valuable. -->
 
-(None yet — ship to validate)
+- [x] Web application with a sleek, minimal interface allowing interviewers to click "Start Interview" and use their microphone. (Validated in Phase 1: Foundation & Interface)
+- [x] Responsive UI built with Next.js and Tailwind CSS. (Validated in Phase 1: Foundation & Interface)
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] Web application with a sleek, minimal interface allowing interviewers to click "Start Interview" and use their microphone.
 - [ ] Integration with Gemini Multimodal Live API for bi-directional, real-time voice communication.
 - [ ] System prompt/context injection pipeline that seamlessly integrates Sushanth's `identity.md` (experiences, "hot takes", failures, and hobbies).
 - [ ] Low-latency audio streaming and processing.
-- [ ] Responsive UI built with Next.js and Tailwind CSS.
 
 ### Out of Scope
 
