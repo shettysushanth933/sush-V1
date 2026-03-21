@@ -1,6 +1,7 @@
 "use client";
 
 import { useGeminiLive } from "../hooks/useGeminiLive";
+import AudioVisualizer from "../components/AudioVisualizer";
 
 export default function Home() {
   const { start, stop, isConnected, isSpeaking, error } = useGeminiLive();
@@ -24,9 +25,15 @@ export default function Home() {
       <h1 className="text-4xl font-bold mb-8 text-center text-transparent bg-clip-text bg-gradient-to-r from-gray-100 to-gray-500 tracking-tight">
         Sushanth Shetty - AI Twin
       </h1>
-      <p className="text-lg text-gray-400 mb-12 text-center max-w-lg">
+      <p className="text-lg text-gray-400 mb-8 text-center max-w-lg">
         A real-time voice digital twin. Click below to start a live interview.
       </p>
+
+      {isConnected && (
+         <div className="mb-12 w-full flex justify-center">
+            <AudioVisualizer isSpeaking={isSpeaking} />
+         </div>
+      )}
 
       {error && (
         <div className="mb-8 p-4 bg-red-900/50 border border-red-500 rounded-lg text-red-200 text-sm">
