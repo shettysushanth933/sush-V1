@@ -19,8 +19,13 @@ The agent must accurately, naturally, and instantly convey Sushanth's technical 
 - [x] Integration with Gemini Multimodal Live API for bi-directional, real-time voice communication. (Validated in Phase 2: Audio Engine & Gemini Integration)
 - [x] System prompt/context injection pipeline that seamlessly integrates Sushanth's `identity.md` (experiences, "hot takes", failures, and hobbies). (Validated in Phase 2: Audio Engine & Gemini Integration)
 - [x] Low-latency audio streaming and processing. (Validated in Phase 2: Audio Engine & Gemini Integration)
+- [x] Audio visualizers indicating when AI is listening vs speaking natively bound to WS events. (Validated in Phase 3: Persona Polish & Visualization)
 
 ### Active
+
+<!-- Current scope. Building toward these. -->
+
+(All active requirements completed)
 
 ### Out of Scope
 
