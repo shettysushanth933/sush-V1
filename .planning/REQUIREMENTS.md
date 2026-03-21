@@ -9,10 +9,10 @@
 - [x] **AUTH-01**: Secure server-side proxy for Gemini API keys (No client-side key exposure).
 
 ### Audio Engine
-- [ ] **AUDIO-01**: Capture user microphone input with echo cancellation.
-- [ ] **AUDIO-02**: Connect to Gemini Multimodal Live API via WebSocket proxy.
-- [ ] **AUDIO-03**: Playback streaming audio responses from the Gemini API.
-- [ ] **AUDIO-04**: Handle interruptions (cancel playback when user speaks).
+- [x] **AUDIO-01**: Capture user microphone input with echo cancellation.
+- [x] **AUDIO-02**: Connect to Gemini Multimodal Live API via WebSocket proxy.
+- [x] **AUDIO-03**: Playback streaming audio responses from the Gemini API.
+- [x] **AUDIO-04**: Handle interruptions (cancel playback when user speaks).
 
 ### User Interface
 - [x] **UI-01**: Create a sleek, minimalist landing page using Next.js and Tailwind CSS.
@@ -35,10 +35,10 @@
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | AUTH-01 | Phase 1 | Complete |
-| AUDIO-01 | Phase 2 | Pending |
-| AUDIO-02 | Phase 2 | Pending |
-| AUDIO-03 | Phase 2 | Pending |
-| AUDIO-04 | Phase 2 | Pending |
+| AUDIO-01 | Phase 2 | Complete |
+| AUDIO-02 | Phase 2 | Complete |
+| AUDIO-03 | Phase 2 | Complete |
+| AUDIO-04 | Phase 2 | Complete |
 | UI-01 | Phase 1 | Complete |
 | UI-02 | Phase 1 | Complete |
 | UI-03 | Phase 3 | Pending |
