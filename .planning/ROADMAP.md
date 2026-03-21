@@ -16,3 +16,7 @@
 
 ---
 *Roadmap defined: 2026-03-21*
+
+### Phase 4: Vapi Voice Engine Integration
+**Goal:** Replace the raw Gemini WebSocket integration with the `@vapi-ai/web` SDK using an inline assistant config injected with `identity.md` as the system prompt.
+**Requirements:** AUDIO-05, PERS-03

@@ -13,6 +13,7 @@
 - [x] **AUDIO-02**: Connect to Gemini Multimodal Live API via WebSocket proxy.
 - [x] **AUDIO-03**: Playback streaming audio responses from the Gemini API.
 - [x] **AUDIO-04**: Handle interruptions (cancel playback when user speaks).
+- [ ] **AUDIO-05**: Integrate `@vapi-ai/web` SDK as managed voice engine replacing raw WebSocket.
 
 ### User Interface
 - [x] **UI-01**: Create a sleek, minimalist landing page using Next.js and Tailwind CSS.
