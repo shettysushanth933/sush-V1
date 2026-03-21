@@ -17,11 +17,11 @@
 ### User Interface
 - [x] **UI-01**: Create a sleek, minimalist landing page using Next.js and Tailwind CSS.
 - [x] **UI-02**: Provide a clear "Start Interview" call-to-action to request microphone permissions.
-- [ ] **UI-03**: Display an audio visualizer indicating when the AI is speaking vs listening.
+- [x] **UI-03**: Display an audio visualizer indicating when the AI is speaking vs listening.
 
 ### Persona / Context
-- [ ] **PERS-01**: Inject System Instructions based on `identity.md` (Professional persona, Hot Takes, Failures, Human Element).
-- [ ] **PERS-02**: Ensure the AI refers to Sushanth in the first person ("I am Sushanth...").
+- [x] **PERS-01**: Inject System Instructions based on `identity.md` (Professional persona, Hot Takes, Failures, Human Element).
+- [x] **PERS-02**: Ensure the AI refers to Sushanth in the first person ("I am Sushanth...").
 
 ## Out of Scope
 
@@ -41,9 +41,9 @@
 | AUDIO-04 | Phase 2 | Complete |
 | UI-01 | Phase 1 | Complete |
 | UI-02 | Phase 1 | Complete |
-| UI-03 | Phase 3 | Pending |
-| PERS-01 | Phase 3 | Pending |
-| PERS-02 | Phase 3 | Pending |
+| UI-03 | Phase 3 | Complete |
+| PERS-01 | Phase 3 | Complete |
+| PERS-02 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 10 total
