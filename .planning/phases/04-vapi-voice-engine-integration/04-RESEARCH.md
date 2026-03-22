@@ -1,39 +1,33 @@
-# Phase 4: Vapi Voice Engine Integration - Research
+# Phase 04 Research: Vapi Voice Engine Integration
 
-## What is Vapi?
-Vapi (vapi.ai) is a managed voice AI platform that handles the full WebRTC+VAD+TTS pipeline. Unlike the raw Gemini WebSocket approach, a developer needs only to:
-1. Install `@vapi-ai/web`
-2. Call `vapi.start({ ... assistantConfig ... })` with a transient assistant object
-3. Listen to events: `call-start`, `call-end`, `speech-start`, `speech-end`, `message`
+## Objective
+Identify the required steps, patterns, and architectural considerations to replace the custom Gemini WebSocket audio engine with the managed `@vapi-ai/web` SDK, while adhering to the user's decision to serve the assistant configuration from the backend.
 
-## Why Replace Gemini WebSocket?
-- Vapi handles echo cancellation, turn detection, latency buffering, and audio routing in managed infrastructure
-- The SDK is 3 lines vs 100+ lines of manual PCM encoding/decoding
-- Automatic reconnect, barge-in (user interrupting AI), and on-device voice activity detection (VAD) are built in
-- Vapi supports using any LLM backend (Gemini, GPT, Claude) — we'll configure it to use Google's Gemini 2.0 Flash
+## Findings & Technical Approach
 
-## Architecture for Identity Injection
-Rather than re-fetching `identity.md` via the existing ws-token route and storing it client-side, we need to pass it to Vapi as the `systemPrompt`. This requires:
+### 1. Vapi Initialization & Assistant Configuration
+- **Current Pattern:** The app calls `/api/ws-token` to get Gemini credentials and the `identity.md` text. The frontend component then opens a WebSocket and passes the text inline.
+- **New Pattern (D-01 confirmed):** 
+  - The frontend should call an endpoint (e.g., `/api/vapi-config`) which will return the entire Vapi `assistant` JSON object structure (including the `systemPrompt` populated with `identity.md`), as well as the Vapi **Public Key**.
+  - The frontend dynamically imports/loads `@vapi-ai/web`, instantiates it with `const vapi = new Vapi(publicKey)`, and calls `vapi.start(assistantConfig)`.
+  - *Risk:* Passing the entire config dynamically means the backend must construct an object compatible with the Vapi `Assistant` interface.
 
-1. A new secure **API route** (`src/app/api/vapi-config/route.ts`) that:
-   - Reads `context/identity.md` server-side
-   - Returns the system prompt text (the Vapi public key is safe as `NEXT_PUBLIC_VAPI_PUBLIC_KEY` since its job is identifying the client app, not secret auth)
-2. A **React hook** `useVapi.ts` that:
-   - Fetches the system prompt from `/api/vapi-config`
-   - Calls `vapi.start()` with a transient assistant config using `model.provider = "google"` and `model.model = "gemini-2.0-flash"`
-   - Exposes `start()`, `stop()`, `isConnected`, `isSpeaking`, `error`
+### 2. Audio Visualizer State Mapping
+- Vapi provides distinct event listeners unlike the raw binary blobs of Gemini:
+  - `call-start` and `call-end`: for connection state.
+  - `speech-start` and `speech-end`: (binary speaking boolean).
+  - `volume-level`: emits continuous decibel level data (0 to 1).
+- **Strategy:** We should expose *both* a binary `isSpeaking` (or equivalent) in the hook AND a volume level state. Since the current `AudioVisualizer.tsx` likely expects simple states or CSS/canvas animations, standardizing on Vapi's `volume-level` enables a much richer, smoother animation curve for a premium feel.
 
-## Environment Variables
-- `NEXT_PUBLIC_VAPI_PUBLIC_KEY` — Vapi public key (safe to expose to client bundle)
+### 3. Modularity - Hook Rewrite
+- The current `useGeminiLive.ts` hook holds `AudioRecorder`, `AudioPlayer`, and raw `WebSocket` logic.
+- Vapi completely abstracts away the WebRTC/audio buffer handling. We can abandon `AudioRecorder` and `AudioPlayer` components, making the new `useVapiLive.ts` hook dramatically lighter—essentially just wrapping the `vapi.on(...)` event emitters into React state.
 
-## Key Vapi SDK Patterns
-```ts
-const vapi = new Vapi(NEXT_PUBLIC_VAPI_PUBLIC_KEY);
-vapi.start({
-  model: { provider: "google", model: "gemini-2.0-flash", systemPrompt: identity },
-  voice: { provider: "playht", voiceId: "jennifer" }
-});
-vapi.on("speech-start", () => setIsSpeaking(true));
-vapi.on("speech-end", () => setIsSpeaking(false));
-vapi.on("call-end", () => setIsConnected(false));
-```
+## Validation Architecture
+
+To ensure the new integration maintains or improves the real-time twin quality (Nyquist requirements):
+
+- **Data Flow / Config Validation:** Ensure the `/api/vapi-config` successfully loads and translates `context/identity.md` into the `systemPrompt` field without truncation.
+- **Microphone / Permission Handling:** Vapi handles `getUserMedia()` automatically on `vapi.start()`. Ensure no permission race conditions happen immediately when clicking "Start Interview".
+- **Interruption Testing:** Verify that when the AI is speaking, the user speaking naturally interrupts the AI's audio stream. Vapi handles this by default, but we must verify that its UI state updates accurately reflect the interruption.
+- **Visualizer Fidelity:** Verify that the `volume-level` listener performs efficiently (without triggering extreme React re-renders) by optimizing state updates or using native DOM refs for the visualizer.

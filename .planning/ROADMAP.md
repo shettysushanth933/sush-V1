@@ -14,6 +14,16 @@
 **Goal:** Inject the `identity.md` context as the system prompt and add the audio visualizer.
 **Requirements:** UI-03, PERS-01, PERS-02
 
+### Phase 5: Add transcriptions, UI updates, and refine personality to avoid Sure Finance
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 4
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 5 to break down)
+
 ---
 *Roadmap defined: 2026-03-21*
 

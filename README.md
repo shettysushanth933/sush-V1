@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sushanth Shetty — AI Twin
 
-## Getting Started
+A high-performance, real-time voice digital twin built with Next.js and the Vapi.ai SDK. This agent acts as a professional representation of Sushanth Shetty, capable of discussing technical architecture, AI/ML integration, and project experience in a natural, conversational manner.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Real-Time Voice Interaction:** Zero-latency conversation powered by Vapi.ai.
+- **Dynamic Personas:** Context-aware responses driven by `identity.md`.
+- **Live Transcriptions:** Real-time visibility into the conversation history with a premium UI.
+- **Premium Aesthetics:** Modern dark-mode interface with glassmorphism and smooth animations.
+- **Bi-directional Data Flow:** Optimized state management for a seamless "AI-to-Human" experience.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** [Next.js](https://nextjs.org/) (App Router), Tailwind CSS
+- **Voice Engine:** [Vapi.ai](https://vapi.ai/)
+- **Large Language Model:** Google Gemini 2.0 Flash
+- **Voice Synthesis:** 11labs
+- **Transcription:** Deepgram (Nova-2)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js (v18+)
+- Vapi.ai API Key ([Sign up here](https://dashboard.vapi.ai/))
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/shettysushanth933/sush-V1.git
+   cd sush-V1
+   ```
 
-## Deploy on Vercel
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. Configure environment variables:
+   Create a `.env.local` file in the root directory:
+   ```env
+   VAPI_PUBLIC_KEY=your_vapi_public_key
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000) to interact with your AI twin.
+
+## 🧠 Personality Configuration
+
+The agent's personality, professional background, and behavioral rules are defined in `context/identity.md`. You can modify this file to refine how the agent represents you.
+
+---
+Built by [Sushanth Shetty](https://github.com/shettysushanth933)
