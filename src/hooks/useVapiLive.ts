@@ -79,5 +79,20 @@ export function useVapiLive() {
     }
   }, []);
 
-  return { start, stop, isConnected, isSpeaking, volumeLevel, error, transcripts };
+  const setSystemPrompt = useCallback((systemPrompt: string) => {
+    if (vapi.current) {
+      const vapiAny = vapi.current as any;
+      if (typeof vapiAny.setSystemPrompt === 'function') {
+        vapiAny.setSystemPrompt(systemPrompt);
+      } else if (typeof vapiAny.send === 'function') {
+        // Fallback for newer vapi versions
+        vapiAny.send({ 
+          type: "update", 
+          assistant: { model: { messages: [{ role: "system", content: systemPrompt }] } } 
+        });
+      }
+    }
+  }, []);
+
+  return { start, stop, isConnected, isSpeaking, volumeLevel, error, transcripts, setSystemPrompt };
 }

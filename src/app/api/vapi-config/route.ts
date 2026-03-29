@@ -30,13 +30,14 @@ export async function GET() {
     voice: {
       provider: "11labs",
       voiceId: "bIHbv24MWmeRgasZH58o",
+      speed: 0.9,
     },
     transcriber: {
       provider: "deepgram",
       model: "nova-2",
       language: "en",
     },
-    firstMessage: "Hello! I'm Sushanth Shetty. Feel free to ask me anything about my experience, projects, or technical skills.",
+    firstMessage: "Hey, I'm Sushanth's AI twin. Before we start — are you a friend, a recruiter, or a manager? Just so I know how to talk to you.",
   };
 
   return NextResponse.json({ publicKey, assistantConfig });
